@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Globe News | Live Updates</title>
+  <meta name="description" content="Stay updated with the latest live headlines, categorised for your convenience.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="logo">Globe<span>News</span></h1>
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Search for news...">
+      </div>
+    </div>
+  </header>
+
+  <nav class="category-nav">
+    <button class="category-btn active" data-category="general">Top</button>
+    <button class="category-btn" data-category="technology">Technology</button>
+    <button class="category-btn" data-category="business">Business</button>
+    <button class="category-btn" data-category="sports">Sports</button>
+    <button class="category-btn" data-category="health">Health</button>
+    <button class="category-btn" data-category="entertainment">Entertainment</button>
+    <button class="category-btn" data-category="science">Science</button>
+  </nav>
+
+  <main class="main-content">
+    
+
+    <div id="loading-state" class="state-container hidden">
+      <div class="spinner"></div>
+      <p>Fetching latest headlines...</p>
+    </div>
+
+
+    <div id="error-state" class="state-container hidden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <p id="error-message-text">Something went wrong. Please try again.</p>
+      <button id="retry-btn">Retry</button>
+    </div>
+
+
+    <div id="empty-state" class="state-container hidden">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <p>No articles found for your search.</p>
+    </div>
+
+
+    <div id="news-grid" class="news-grid">
+
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
